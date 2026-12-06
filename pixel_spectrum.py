@@ -1,40 +1,4 @@
-"""
-pixel_spectrum.py - click a pixel in an imzML image and inspect its mass spectrum the way
-you would in MS analysis software (mMass / flexAnalysis / Xcalibur style).
 
-Left panel : reference image (TIC by default, or an ion image at a chosen m/z / m/z range)
-Right panel: mass spectrum of the pixel you click
-
-SPECTRUM MOUSE / KEY CONTROLS
-  Left-drag            rubber-band zoom on the m/z axis; the intensity axis auto-fits the
-                       tallest peak in the new window
-  Right-click          undo the last zoom (step back through the zoom history)
-  Double-click         show the full m/z range
-  Mouse wheel          zoom in / out around the cursor
-  Middle-drag          pan along m/z       (or keys  a / d  to pan left / right)
-  Hover                cursor line + readout of the nearest peak: m/z, intensity, relative %
-  Peak labels          the strongest peaks in view are labelled; more appear as you zoom
-                       ("Labels" box = how many)
-  m/z min / max boxes  type an exact window and press Enter
-  [Back] [Full view]   same as right-click / double-click
-  [Intensity: abs/rel] switch between absolute counts and % of the base peak
-  Zoom window is kept when you click other pixels (compare the same region pixel to pixel).
-
-IMAGE
-  Left-click a pixel   -> its spectrum is shown (cyan + marks it)
-  "Image m/z" box      -> 760.585 (uses +/- --tol), 760.5-760.7 (range) or tic, then Enter
-
-EXPORT
-  [Export CSV]  full raw spectrum of the selected pixel (mz, intensity)
-  [Save PNG]    the spectrum exactly as displayed (zoom + labels)
-
-Usage:
-    python pixel_spectrum.py sample.imzML
-    python pixel_spectrum.py sample.imzML --mz 760.585 --tol 0.01 --labels 20
-
-Requires: pip install pyimzml numpy scipy matplotlib
-Needs an interactive matplotlib backend (TkAgg / QtAgg) - run locally, not in a headless server.
-"""
 import argparse
 import os
 import numpy as np
@@ -45,7 +9,7 @@ from pyimzml.ImzMLParser import ImzMLParser
 
 
 # >>> SET YOUR FILE PATH HERE (used when no path is given on the command line) <<<
-FILE_PATH = r"/Users/biana/Desktop/BTR code/bromine vapour sample/Bianka_1_image_unstained.imzML"   # e.g. r"/Users/me/data/sample.imzML"
+FILE_PATH = r""   # e.g. r"/Users/me/data/sample.imzML"
 
 
 class Dataset:
