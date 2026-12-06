@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from pyimzml.ImzMLParser import ImzMLParser
 
 # >>> SET YOUR FILE PATH HERE (used when no path is given on the command line) <<<
-FILE_PATH = r"/Users/biana/Desktop/BTR code/control sample/Bianka3_image_2.imzML"   # e.g. r"/Users/me/data/sample.imzML"
+FILE_PATH = r""   # e.g. r"/Users/me/data/sample.imzML"
 
 
 def build_grid(parser):
