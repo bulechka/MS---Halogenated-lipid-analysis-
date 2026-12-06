@@ -1,26 +1,4 @@
-"""
-split_imzml.py - split one imzML file that holds two side-by-side images into two files.
 
-How it works
-  1. Sums the signal (TIC) of every x column of the whole dataset.
-  2. Columns with no signal (no pixels at all, or total intensity <= threshold) are "empty".
-  3. The widest run of empty columns between the first and last occupied column is the gap
-     separating the two images. Everything left of the gap -> image 1, right of it -> image 2.
-     The empty columns themselves are discarded.
-  4. Each image is written as its own .imzML/.ibd pair. Spectra are copied exactly as read:
-     NO normalisation, same m/z and intensity data types as the source file.
-
-Usage:
-    python split_imzml.py sample.imzML
-    python split_imzml.py sample.imzML --out split_output
-    python split_imzml.py sample.imzML --split-x 120          # manual split position (original x)
-    python split_imzml.py sample.imzML --threshold 0.01       # treat columns < 1% of the max as empty
-
-Outputs (in --out, default = folder of the input file):
-    <name>_image1.imzML / .ibd,  <name>_image2.imzML / .ibd,  <name>_split_profile.png
-
-Requires: pip install pyimzml numpy matplotlib
-"""
 import argparse
 import os
 import numpy as np
@@ -29,7 +7,7 @@ from pyimzml.ImzMLParser import ImzMLParser
 from pyimzml.ImzMLWriter import ImzMLWriter
 
 # >>> SET YOUR FILE PATH HERE (used when no path is given on the command line) <<<
-FILE_PATH = r"/Users/biana/Desktop/BTR code/control sample/Bianka3.imzML"   # e.g. r"/Users/me/data/sample.imzML"
+FILE_PATH = r""   # e.g. r"/Users/me/data/sample.imzML"
 
 
 def column_profile(p):
