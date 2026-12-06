@@ -1,24 +1,4 @@
-"""
-mean_spectrum_html.py - interactive HTML view of the mean spectrum of an imzML file.
 
-  - Drag to zoom into an m/z window (mouse wheel / pinch also zooms, shift-drag pans).
-  - The y-axis RESCALES AUTOMATICALLY to the tallest peak inside the visible m/z window,
-    so small peaks become readable as you zoom in.
-  - The most intense peaks in view are labelled with their m/z; more labels appear as you zoom.
-  - Double-click to reset the view. Hover to read m/z and intensity.
-  - Camera button saves a high-resolution PNG of the current view.
-
-Mean spectrum
-  - continuous-mode files : intensities are averaged on the file's native m/z axis (exact).
-  - processed-mode files  : spectra are summed into bins of --bin Da and averaged.
-  Intensities are raw (not normalised).
-
-Usage:
-    python mean_spectrum_html.py sample.imzML
-    python mean_spectrum_html.py sample.imzML --bin 0.005 --labels 20 --out my_spectrum.html
-
-Requires: pip install pyimzml numpy scipy plotly
-"""
 import argparse
 import json
 import os
@@ -29,7 +9,7 @@ from scipy.signal import find_peaks
 from pyimzml.ImzMLParser import ImzMLParser
 
 # >>> SET YOUR FILE PATH HERE (used when no path is given on the command line) <<<
-FILE_PATH = r"/Users/biana/Desktop/BTR code/bromine vapour sample/Bianka_1_image_unstained.imzML"   # e.g. r"/Users/me/data/sample.imzML"
+FILE_PATH = r""   # e.g. r"/Users/me/data/sample.imzML"
 
 
 def mean_spectrum(p, bin_width, max_spectra):
