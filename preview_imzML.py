@@ -1,15 +1,4 @@
-"""
-preview_imzml.py - quick look at an imzML dataset.
 
-Prints metadata and shows: TIC image, mean spectrum, and (optionally) an ion image.
-
-Usage:
-    python preview_imzml.py sample.imzML
-    python preview_imzml.py sample.imzML --mz 760.585 --tol 0.01
-
-Requires: pip install pyimzml numpy matplotlib
-(the matching .ibd file must be in the same folder as the .imzML)
-"""
 import argparse
 import numpy as np
 import matplotlib.pyplot as plt
