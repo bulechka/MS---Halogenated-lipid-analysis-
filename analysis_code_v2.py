@@ -1,29 +1,4 @@
-"""
-roi_explorer.py - interactive imzML workflow
 
-  1. Choose the REFERENCE IMAGE used for drawing the ROI. Three options:
-       [t] TIC image
-       [s] select an m/z RANGE on the mean spectrum of the full analysis
-           (drag across the peak(s) of interest, then close the window)
-       [m] type an m/z value (or a range like 760.5-760.7)
-  2. Draw the ROI on that image as a POLYGON (default):
-       - left-click to place each corner; the lines connect the points
-       - click the first point again to close the shape
-       - drag a corner to adjust it; press Esc to start over
-     (--shape lasso = freehand, --shape rect = rectangle)
-     CLOSE the window to confirm.
-  3. The mean mass spectrum of the ROI is shown. CLICK on a peak
-     (snaps to the highest point within +/- --snap Da), then close the window.
-  4. The filtered ion image of that peak is shown with the ROI outlined.
-  5. Back to the menu: pick another peak, redraw ROI, change reference, or quit.
-
-Usage:
-    python roi_explorer.py sample.imzML
-    python roi_explorer.py sample.imzML --tol 0.005 --bin 0.005 --shape polygon --out results
-
-Requires: pip install pyimzml numpy matplotlib scipy
-Needs an interactive matplotlib backend (TkAgg / QtAgg) - run locally, not in a headless server.
-"""
 import argparse
 import os
 import numpy as np
@@ -35,7 +10,7 @@ from scipy.signal import find_peaks
 from pyimzml.ImzMLParser import ImzMLParser
 
 # >>> SET YOUR FILE PATH HERE (used when no path is given on the command line) <<<
-FILE_PATH = r"/Users/biana/Desktop/BTR code/bromine water/Bianka2_image_unstained.imzML"   # e.g. r"/Users/me/data/sample.imzML"
+FILE_PATH = r""   # e.g. r"/Users/me/data/sample.imzML"
 
 # Image quality settings (can also be set from the command line: --interp, --dpi, --save-dpi)
 DISPLAY = {
